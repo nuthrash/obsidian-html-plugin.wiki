@@ -1,0 +1,5 @@
+= CSS Isolation =
+The term "CSS Isolation" used by this topic is mean to isolate the content of HTML files against other parts of Obsidian, not mean the [https://developer.mozilla.org/en-US/docs/Web/CSS/isolation isolation CSS property] or [https://www.w3schools.com/cssref/css3_pr_isolation.php CSS isolation Property].
+
+
+
