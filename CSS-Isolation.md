@@ -1,5 +1,5 @@
 # Overview
-The term "CSS Isolation" used by this topic is mean to isolate the content of HTML files against other parts of Obsidian, not mean the [isolation CSS property](https://developer.mozilla.org/en-US/docs/Web/CSS/isolation) or [CSS isolation Property](https://www.w3schools.com/cssref/css3_pr_isolation.php).
+The term "CSS Isolation" used by this topic is mean to isolate the content of HTML files against other parts of Obsidian, not mean the [isolation CSS property](https://developer.mozilla.org/en-US/docs/Web/CSS/isolation) or [CSS isolation Property](https://www.w3schools.com/cssref/css3_pr_isolation.php), they are totally different concepts.
 
 In the viewpoint of this plugin "HTML Reader", it has to load the content of a HTML file to a content view element of Obsidian. Without CSS Isolation, the CSS styles of HTML files would affect overall Obsidian, so you may see some font faces become ugly or Obsidian's layouts might be disarranged.
 
@@ -9,14 +9,14 @@ There are some approaches can apply CSS Isolation:
 2. `<iframe>`
 3. CSS isolating packages
 
-Each approach has it pros and cons.
+Each approach has its pros and cons.
 
 In my evaluating results inside Obsidian, I got:
 1. "Shadow DOM" approach would has less side effects.
 2. `<iframe>` approach is almost perfect but <ins>internal links cannot work normally</ins>.
 3. Cannot find any properly CSS isolating package to apply.
 
-Therefore, I take "Shadow DOM" as the implementation technology as CSS isolation mechanism for Obsidian.
+Therefore, I take "Shadow DOM" as the main implementation technology of CSS isolation mechanism for Obsidian.
 
 # Shadow DOM
 
@@ -64,11 +64,27 @@ Side effects:
 4. [Shadow DOM ：獨立的Web組件](https://www.gss.com.tw/blog/shadow-dom-%EF%BC%9A%E7%8D%A8%E7%AB%8B%E7%9A%84web%E7%B5%84%E4%BB%B6) by [叡揚資訊](https://www.gss.com.tw/)
 
 
-# `<iframe>` Approach
+# `<iframe>`
+
+## Implementation Status
+The internal links (e.g. `<a href="#cite_note1">`) would be blocked inside `<iframe>` on the Obsidian platform. The error message from Developer Console:
+```diff
+chrome-error://chromewebdata/:1 
+- Refused to display 'app://obsidian.md/' in a frame because it set 'X-Frame-Options' to 'deny'.
+```
+
+The internal links would be inserted extra string "app://obsidian.md/index.html" before "#" by Obsidian desktop version, so the error message contains this address. Although I cannot find any way to fix it, finally I get another way to bypass it, and take the same workaround of Shadow DOM and re-use the `sdFixAnchorClickHandler` for scrolling to internal link target anchors.
+
+Side effects:
+1. Some CSS effects cannot work properly
+    1. `:target` pseudo-class event would never be fired (the target anchor is scrolled into, so `:target` would never be fired!)
+
+Some similar issues:
+1. [Html ‘a’ tags target get overwritten in preview mode](https://forum.obsidian.md/t/html-a-tags-target-get-overwritten-in-preview-mode/11338)
 
 ## Some useful links
-1.
-2. X-Frame-Options
+1. [Content-Security-Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy)
+2. [X-Frame-Options](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options)
 3. [iframe 與 window.open 黑魔法 ](https://blog.huli.tw/2022/04/07/iframe-and-window-open/) by [Huli](https://blog.huli.tw/)
 
 
