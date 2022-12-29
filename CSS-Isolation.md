@@ -54,7 +54,8 @@ The event handler `sdFixAnchorClickHandler` would scroll to the internal link ta
 
 Side effects:
 1. Some CSS effects cannot work properly
-    1. `:target` pseudo-class event would never be fired (the target anchor is scrolled into, so `:target` would never be fired!)
+    1. `:target` pseudo-class event would never be fired (the target anchor is scrolled into, so the `:target` would never be fired!)
+        * Finally, I found the right way to overcome this side effect, it would be resolved after version 1.0.7.
 
 ## Some useful links
 
@@ -75,10 +76,6 @@ chrome-error://chromewebdata/:1
 
 The internal links would be inserted extra string "app://obsidian.md/index.html" before "#" by Obsidian desktop version, so the error message contains this address. Although I cannot find any way to fix it, finally I get another way to bypass it, and take the same workaround of Shadow DOM and re-use the `sdFixAnchorClickHandler` for scrolling to internal link target anchors.
 
-Side effects:
-1. Some CSS effects cannot work properly
-    1. `:target` pseudo-class event would never be fired (the target anchor is scrolled into, so `:target` would never be fired!)
-
 Some similar issues:
 1. [Html ‘a’ tags target get overwritten in preview mode](https://forum.obsidian.md/t/html-a-tags-target-get-overwritten-in-preview-mode/11338)
 
@@ -89,7 +86,7 @@ Some similar issues:
 
 
 # CSS isolating packages
-I tried to evaluating some CSS isolating packages.
+I have tried to evaluating some CSS isolating packages.
 
 ## Cleanslate
 [Cleanslate](https://github.com/premasagar/cleanslate) site
@@ -98,3 +95,18 @@ I tried to evaluating some CSS isolating packages.
 > It does not require any JavaScript – it’s just a CSS stylesheet. However, you may find it useful when used within JavaScript widgets, such as those created by [Sqwidget](https://github.com/premasagar/sqwidget).
 
 This package reset many CSS styles to their default values, that means many CSS visual effects would different with original pages.
+
+## Bootstrap Isolated
+[Bootstrap Isolated](https://github.com/x3rud/bootstrap-iso) site
+> Isolated precompiled BootstrapCSS 
+> ```HTML
+> <link rel="stylesheet" href="bootstrap-iso.css">
+>
+> Outside HTML no Bootstrap affected
+> <div class="bootstrap-iso">
+>   Inside HTML where Bootstrap works
+> </div>
+> Outside HTML no Bootstrap affected
+> ```
+
+This package add class "`bootstrap-iso`" to encapsulated `<div>` tag to let CSS styles isolated against other parts of HTML content. The original CSS styles of this package are come from "Bootstrap" and "Twitter" websites, that means many CSS visual effects would different with original pages.
