@@ -16,7 +16,9 @@ In my evaluating results inside Obsidian, I got:
 2. `<iframe>` approach is almost perfect but <ins>internal links cannot work normally</ins>.
 3. Cannot find any properly CSS isolating package to apply.
 
-Therefore, I take "Shadow DOM" as the main implementation technology of CSS isolation mechanism for Obsidian.
+Therefore, I take "Shadow DOM" as the main implementation technology of CSS isolation mechanism for Obsidian before version 1.0.7.
+
+When I was developing the version 1.0.7, I found the right way to overcome the unusable internal links of `<iframe>`, so I decide to take `<iframe>` as the main implementation technology of CSS isolation mechanism for Obsidian after version 1.0.7.
 
 # Shadow DOM
 
@@ -74,7 +76,12 @@ chrome-error://chromewebdata/:1
 - Refused to display 'app://obsidian.md/' in a frame because it set 'X-Frame-Options' to 'deny'.
 ```
 
-The internal links would be inserted extra string "app://obsidian.md/index.html" before "#" by Obsidian desktop version, so the error message contains this address. Although I cannot find any way to fix it, finally I get another way to bypass it, and take the same workaround of Shadow DOM and re-use the `sdFixAnchorClickHandler` for scrolling to internal link target anchors.
+The internal links would be inserted extra string "app://obsidian.md/index.html" before "#" by Obsidian desktop version, so the error message contains this address. Although I cannot find any way to fix it, finally I get another way to bypass it, and take the same workaround for Shadow DOM and re-write the `sdFixAnchorClickHandler` for scrolling to internal link target anchors or jumping to target.
+
+Another issue is the external links, some of them have different actions to open the hyperlinks. It seems that the Obsidian force open the external links by the system default browser, instead of opening by itself. The default action of opening external links inside `<iframe>` is opening them inside `<iframe>`, instead of opening by the system default browser. The workaround is:
+1. Add `<base target='_blank'>` to `<head>`
+2. Modify `<a target='_self'>` to `<a target='_blank'>`
+
 
 Some similar issues:
 1. [Html ‘a’ tags target get overwritten in preview mode](https://forum.obsidian.md/t/html-a-tags-target-get-overwritten-in-preview-mode/11338)
